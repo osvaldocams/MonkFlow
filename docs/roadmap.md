@@ -1,0 +1,56 @@
+# Roadmap de Desarrollo — MonkFlow
+
+Documento vivo de fases y features del proyecto. La unidad de trabajo es la **feature**: se define (objetivo, alcance, criterio de aceptación) antes de implementarse y se marca al completarse.
+
+- Producto y alcance: `docs/product.md`
+- Stack y convenciones: `docs/stack.md`
+- Specs detalladas: `docs/enablers/` (infraestructura) y `docs/features/<feature_name>/spec.md` (funcionalidad)
+
+## Leyenda de estado
+
+- `[ ]` Pendiente
+- `[~]` Spec documentada (sin implementar)
+- `[x]` Implementada y verificada (build + tests en verde)
+
+---
+
+## Fase 0 — Enablers (walking skeleton técnico)
+
+**Objetivo:** dejar el flujo end-to-end (UI → API → PostgreSQL) funcionando y verificable, sin lógica de negocio todavía.
+
+| Feature | Spec | Estado |
+| --- | --- | --- |
+| Infra de base de datos (PostgreSQL + Drizzle) | `docs/enablers/db-spec.md` | `[~]` |
+| Servidor Express + `/api/health` + testing | `docs/enablers/backend-spec.md` | `[~]` |
+| SPA React + Axios + consumo de `/api/health` | `docs/enablers/frontend-spec.md` | `[~]` |
+
+**Criterio de cierre:** `GET /api/health` responde `200` con `database: connected`, la UI lo muestra en `http://localhost:5173` y los build/tests de backend y frontend pasan.
+
+### Etapa 2 — Identidad visual (design tokens)
+
+> Se aborda después de completar los 3 enablers iniciales, y antes de la primera feature.
+
+**Objetivo:** definir las especificaciones de identidad visual del proyecto (paleta, tipografía, espaciado y demás tokens) para evitar reescrituras y adaptaciones en las features posteriores.
+
+| Enabler | Spec | Estado |
+| --- | --- | --- |
+| Design tokens (identidad visual) | `docs/enablers/design-tokens-spec.md` | `[~]` |
+
+---
+
+## Fase 1 — MVP núcleo
+
+**Objetivo:** cubrir el alcance del MVP descrito en `docs/product.md` (cuentas, movimientos y etiquetas), feature by feature.
+
+> Pendiente de desglose. Cada feature se añadirá cuando se defina.
+
+<!--
+Plantilla para nuevas features:
+
+### 1.x <Nombre de la feature>
+- **Objetivo:**
+- **Alcance:**
+- **Criterio de aceptación:**
+- **Spec:** `docs/features/<feature_name>/spec.md`
+- **Estado:** `[ ]`
+-->
