@@ -114,18 +114,18 @@ backend/
 - Tipado estricto y estilo: Cero any, 4 espacios de indentación y tipos explícitos de Express (Request, Response, NextFunction).
 
 ## 5. Criterios de Aceptación (Definition of Done)
-- [ ] pnpm -C backend build compila a backend/dist/ sin errores de TypeScript.
+- [x] pnpm -C backend build compila a backend/dist/ sin errores de TypeScript.
 
-- [ ] pnpm -C backend test ejecuta backend/tests/health.test.ts en verde.
+- [x] pnpm -C backend test ejecuta backend/tests/health.test.ts en verde.
 
-- [ ] pnpm -C backend dev levanta el servidor en el puerto 3000 sin errores.
+- [x] pnpm -C backend dev levanta el servidor en el puerto 3000 sin errores.
 
-- [ ] GET /api/health devuelve 200 OK con "database": "connected" y 503 controlado ante fallo de BD sin tumbar Node.
+- [x] GET /api/health devuelve 200 OK con "database": "connected" y 503 controlado ante fallo de BD sin tumbar Node.
 
 ## 6. Auditoría de Seguridad (Criterios OWASP)
 Antes de dar por cerrada la implementación, verificar:
-- [ ] A02 — Secretos y Entorno: Ninguna credencial, cadena de conexión real ni valor sensible quedó hardcodeado en el código ni rastreado en git status (solo .env.example).
-- [ ] A03 — Consultas y Persistencia: El chequeo de salud usa consulta constante/parametrizada (SELECT 1) vía Drizzle/SQL sin concatenación de strings ni exposición de detalles de conexión.
-- [ ] A04 / A05 — Validación, Payload y CORS: Variables de entorno (env.ts) y cargas externas (validate.ts) validadas en runtime con Zod; límite de body JSON configurado en Express y CORS restringido a env.CORS_ORIGIN.
-- [ ] A09 — Manejo de Errores y Logging: error-handler.ts y la respuesta 503 de /api/health no filtran stack traces, err.message del driver ni datos de conexión (host/puerto/credenciales)
+- [x] A02 — Secretos y Entorno: Ninguna credencial, cadena de conexión real ni valor sensible quedó hardcodeado en el código ni rastreado en git status (solo .env.example).
+- [x] A03 — Consultas y Persistencia: El chequeo de salud usa consulta constante/parametrizada (SELECT 1) vía Drizzle/SQL sin concatenación de strings ni exposición de detalles de conexión.
+- [x] A04 / A05 — Validación, Payload y CORS: Variables de entorno (env.ts) y cargas externas (validate.ts) validadas en runtime con Zod; límite de body JSON configurado en Express y CORS restringido a env.CORS_ORIGIN.
+- [x] A09 — Manejo de Errores y Logging: error-handler.ts y la respuesta 503 de /api/health no filtran stack traces, err.message del driver ni datos de conexión (host/puerto/credenciales)
 
