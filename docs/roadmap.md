@@ -20,21 +20,22 @@ Documento vivo de fases y features del proyecto. La unidad de trabajo es la **fe
 
 | Feature | Spec | Estado |
 | --- | --- | --- |
-| Infra de base de datos (PostgreSQL + Drizzle) | `docs/enablers/db-spec.md` | `[~]` |
-| Servidor Express + `/api/health` + testing | `docs/enablers/backend-spec.md` | `[~]` |
-| SPA React + Axios + consumo de `/api/health` | `docs/enablers/frontend-spec.md` | `[~]` |
+| Infra de base de datos (PostgreSQL + Drizzle) | `docs/enablers/db-spec.md` | `[x]` |
+| Servidor Express + `/api/health` + testing | `docs/enablers/backend-spec.md` | `[x]` |
+| SPA React + Axios + consumo de `/api/health` | `docs/enablers/frontend-spec.md` | `[x]` |
 
 **Criterio de cierre:** `GET /api/health` responde `200` con `database: connected`, la UI lo muestra en `http://localhost:5173` y los build/tests de backend y frontend pasan.
 
-### Etapa 2 — Identidad visual (design tokens)
+### Etapa 2 — Identidad visual y UI base
 
-> Se aborda después de completar los 3 enablers iniciales, y antes de la primera feature.
+> Se aborda después de completar los 3 enablers iniciales, y antes de la primera feature. El UI base se construye sobre los design tokens.
 
-**Objetivo:** definir las especificaciones de identidad visual del proyecto (paleta, tipografía, espaciado y demás tokens) para evitar reescrituras y adaptaciones en las features posteriores.
+**Objetivo:** definir las especificaciones de identidad visual del proyecto (paleta, tipografía, espaciado y demás tokens) y la base de UI transversal (app shell con header, sidebar de navegación y atoms mínimos como Badge, Spinner, Button o EmptyState) para evitar reescrituras y adaptaciones en las features posteriores.
 
 | Enabler | Spec | Estado |
 | --- | --- | --- |
 | Design tokens (identidad visual) | `docs/enablers/design-tokens-spec.md` | `[~]` |
+| UI base (app shell + atoms transversales) | `docs/enablers/ui-base-spec.md` | `[~]` |
 
 ---
 

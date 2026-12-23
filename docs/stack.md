@@ -18,6 +18,7 @@
 - **Core:** React + Vite + TypeScript estricto.
 - **Ruteo:** React Router (`react-router-dom`).
 - **Estilos:** Tailwind CSS v4.
+- **Iconos:** `lucide-react` (el logo es SVG propio).
 - **Comunicación y estado servidor:** Axios centralizado en `src/lib/axios.ts` (sin `fetch` directo ni URLs absolutas) + TanStack Query para caché, estados (`loading`, `empty`, `error`, `success`) e invalidación reactiva.
 - **Formularios:** React Hook Form + Zod resolver.
 - **Testing:** `Vitest` + `React Testing Library` (`@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) sobre `jsdom` para componentes, hooks y flujos de UI; los tests viven junto al código (`*.test.tsx`) y consultan la UI por rol o texto accesible, no por clases CSS.
