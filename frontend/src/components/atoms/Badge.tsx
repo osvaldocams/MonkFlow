@@ -8,15 +8,15 @@ type BadgeProps = {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-    success: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    warning: "bg-amber-50 text-amber-700 border-amber-200",
-    error: "bg-red-50 text-red-700 border-red-200",
+    success: "bg-status-success/10 border border-status-success/30 text-status-success",
+    warning: "bg-status-warning/10 border border-status-warning/30 text-status-warning",
+    error: "bg-status-error/10 border border-status-error/30 text-status-error",
 }
 
 export function Badge({ variant, children }: BadgeProps) {
     return (
         <span
-            className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-xs font-medium ${variantClasses[variant]}`}
+            className={`inline-flex items-center gap-2 rounded-control px-2.5 py-0.5 text-xs font-medium ${variantClasses[variant]}`}
         >
             {children}
         </span>

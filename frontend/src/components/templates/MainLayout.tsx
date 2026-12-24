@@ -7,9 +7,9 @@ type MainLayoutProps = {
 
 export function MainLayout({ children }: MainLayoutProps) {
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-800">
+        <div className="min-h-screen bg-surface-base text-text-primary">
             <Header />
-            <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+            <main className="mx-auto max-w-content px-4 py-8">{children}</main>
         </div>
     )
 }

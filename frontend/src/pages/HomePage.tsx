@@ -27,7 +27,7 @@ export default function HomePage() {
     return (
         <MainLayout>
             <section aria-labelledby="system-status-heading" className="space-y-4">
-                <h2 id="system-status-heading" className="text-lg font-semibold text-slate-800">
+                <h2 id="system-status-heading" className="text-text-primary">
                     Bienvenido a MonkFlow
                 </h2>
                 {content}
