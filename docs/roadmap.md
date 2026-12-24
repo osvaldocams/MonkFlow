@@ -35,7 +35,7 @@ Documento vivo de fases y features del proyecto. La unidad de trabajo es la **fe
 | Enabler | Spec | Estado |
 | --- | --- | --- |
 | Design tokens (identidad visual) | `docs/enablers/design-tokens-spec.md` | `[x]` |
-| UI base (app shell + atoms transversales) | `docs/enablers/ui-base-spec.md` | `[~]` |
+| UI base (app shell + atoms transversales) | `docs/enablers/ui-base-spec.md` | `[x]` |
 
 ---
 

@@ -43,8 +43,10 @@ frontend/src/
 │   └── templates/
 │       └── AppShell.tsx
 ├── pages/
-│   ├── DashboardPage.tsx        (renombrada de HomePage.tsx)
-│   ├── DashboardPage.test.tsx   (renombrado de HomePage.test.tsx)
+│   ├── SystemStatusPage.tsx
+│   ├── SystemStatusPage.test.tsx
+│   ├── DashboardPage.tsx
+│   ├── DashboardPage.test.tsx
 │   ├── MovementsPage.tsx
 │   └── SettingsPage.tsx
 └── App.tsx                      (modificado: layout route con AppShell)
@@ -90,9 +92,9 @@ Drawer mobile (al pulsar ≡)
 ```
 
 - Mobile-first: los estilos base son mobile; `lg:` habilita la sidebar fija.
-- Contenido: `max-w-content mx-auto px-4` sobre `bg-surface-base`.
+- Contenido: `max-w-content px-4` sobre `bg-surface-base`, alineado junto a la sidebar en desktop (sin `mx-auto`, para evitar un hueco excesivo entre la nav y el main).
 - La sidebar desktop (`<aside>`) tiene `border-r border-border-subtle` y ancho fijo (`w-64`), con la nav arriba y el usuario abajo (`flex-col justify-between`).
-- El copyright vive al final del área de contenido, no como franja full-width.
+- El copyright vive fuera de la columna de contenido, como pie full-width centrado bajo sidebar y main.
 
 ### 5.2 Header (`AppHeader`)
 - `sticky top-0` con `bg-surface-raised` y `border-b border-border-subtle`.
@@ -105,17 +107,19 @@ Drawer mobile (al pulsar ≡)
 
 ### 5.3 Navegación
 - `AppNavigation` (organism compartido por sidebar y drawer): `<nav aria-label="Navegación principal">` con tres `NavItem`:
-    - `Dashboard` → `/`
+    - `Dashboard` → `/dashboard`
     - `Movimientos` → `/movimientos`
     - `Configuración` → `/configuracion`
+    - `/` (raíz, accesible desde el logo) queda fuera de la nav y muestra solo el estado del sistema.
 - `NavItem` (molecule) usa `NavLink` de React Router; el estado activo se pinta con `bg-accent-calm/10 text-accent-calm` y `NavLink` aporta `aria-current="page"`.
 - Añadir nuevas entradas al menú debe ser añadir un `NavItem` a una lista de configuración; la nav se actualizará con cada feature.
 - `UserFooter` (molecule): avatar con la inicial del usuario y el nombre. `userName` es un prop con dummy `"Usuario demo"`. El shell no gestiona sesión ni estado global: la futura feature `userSeed` inyectará el usuario real.
 - `NavigationDrawer` (organism): overlay + panel lateral visible solo bajo `lg`.
     - `role="dialog"`, `aria-modal="true"`, `aria-label="Navegación"`.
     - Abre desde la hamburguesa (`aria-expanded="true"`, `aria-controls` apuntando al panel).
-    - Se cierra con `Escape`, clic en el overlay y al navegar a otra ruta.
+    - Se cierra con `Escape`, clic en el overlay, botón X dentro del panel y al navegar a otra ruta.
     - Al abrir, el foco pasa al panel; al cerrar, vuelve al botón hamburguesa. Scroll del body bloqueado mientras está abierto.
+    - Transición suave de apertura/cierre (`duration-base` + `ease-standard`) en fondo y panel; cuando está cerrado permanece en el DOM con `aria-hidden` e `inert` para quedar fuera del árbol de accesibilidad y del foco.
 
 ### 5.4 Footer de copyright
 - Al pie del contenido: icono `Copyright` de lucide (14 px) + `MonkFlow. Todos los derechos reservados.`
@@ -126,14 +130,15 @@ Drawer mobile (al pulsar ≡)
 ```tsx
 <Routes>
     <Route element={<AppShell />}>
-        <Route path="/" element={<DashboardPage />} />
+        <Route path="/" element={<SystemStatusPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/movimientos" element={<MovementsPage />} />
         <Route path="/configuracion" element={<SettingsPage />} />
     </Route>
 </Routes>
 ```
-- `DashboardPage` conserva `SystemStatusCard` + `useHealthQuery` del walking skeleton.
-- `MovementsPage` y `SettingsPage` son placeholders: `h1` con el nombre de la sección y un `Badge` variant `warning` con `En construcción`.
+- `SystemStatusPage` (ruta `/`) conserva `SystemStatusCard` + `useHealthQuery` del walking skeleton y es lo único visible en la raíz de momento.
+- `DashboardPage` tiene ruta propia (`/dashboard`) y es placeholder, igual que `MovementsPage` y `SettingsPage`: `h1` con el nombre de la sección y un `Badge` variant `warning` con `En construcción`.
 
 ## 6. UI Kit
 

@@ -2,10 +2,9 @@ import type { ReactNode } from "react"
 import { Badge } from "../components/atoms/Badge"
 import { Spinner } from "../components/atoms/Spinner"
 import { SystemStatusCard } from "../components/molecules/SystemStatusCard"
-import { MainLayout } from "../components/templates/MainLayout"
 import { useHealthQuery } from "../hooks/useHealthQuery"
 
-export default function HomePage() {
+export default function SystemStatusPage() {
     const { data, isError, isPending } = useHealthQuery()
 
     let content: ReactNode
@@ -25,13 +24,11 @@ export default function HomePage() {
     }
 
     return (
-        <MainLayout>
-            <section aria-labelledby="system-status-heading" className="space-y-4">
-                <h2 id="system-status-heading" className="text-text-primary">
-                    Bienvenido a MonkFlow
-                </h2>
-                {content}
-            </section>
-        </MainLayout>
+        <section aria-labelledby="system-status-heading" className="space-y-4">
+            <h1 id="system-status-heading" className="text-text-primary">
+                Estado del sistema
+            </h1>
+            {content}
+        </section>
     )
 }

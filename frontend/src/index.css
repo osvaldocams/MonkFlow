@@ -67,6 +67,7 @@
         background: var(--surface-base);
         color: var(--text-primary);
         font-family: var(--font-sans);
+        font-size: var(--text-base);
         -webkit-font-smoothing: antialiased;
     }
 
@@ -76,15 +77,36 @@
     }
 
     h1 {
-        @apply text-xl font-semibold;
+        @apply font-semibold;
+        font-size: var(--text-xl);
     }
 
     h2 {
-        @apply text-lg font-semibold;
+        @apply font-semibold;
+        font-size: var(--text-lg);
     }
 
     h3 {
-        @apply text-base font-semibold;
+        @apply font-semibold;
+        font-size: var(--text-base);
+    }
+
+    @media (min-width: 48rem) {
+        body {
+            font-size: var(--text-lg);
+        }
+
+        h1 {
+            font-size: var(--text-2xl);
+        }
+
+        h2 {
+            font-size: var(--text-xl);
+        }
+
+        h3 {
+            font-size: var(--text-lg);
+        }
     }
 
     a {

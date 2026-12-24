@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { useHealthQuery } from "../hooks/useHealthQuery"
-import HomePage from "./HomePage"
+import SystemStatusPage from "./SystemStatusPage"
 
 vi.mock("../hooks/useHealthQuery", () => ({
     useHealthQuery: vi.fn(),
@@ -28,11 +28,11 @@ function mockHealthQuery(result: MockedHealthQuery): void {
     mockedUseHealthQuery.mockReturnValue(result as unknown as ReturnType<typeof useHealthQuery>)
 }
 
-describe("HomePage", () => {
+describe("SystemStatusPage", () => {
     it("muestra el indicador de carga mientras la consulta está pendiente", () => {
         mockHealthQuery({ isPending: true, isError: false })
 
-        render(<HomePage />)
+        render(<SystemStatusPage />)
 
         expect(screen.getByRole("status", { name: "Cargando" })).toBeInTheDocument()
     })
@@ -48,9 +48,9 @@ describe("HomePage", () => {
             },
         })
 
-        render(<HomePage />)
+        render(<SystemStatusPage />)
 
-        expect(screen.getByRole("heading", { name: "MonkFlow" })).toBeInTheDocument()
+        expect(screen.getByRole("heading", { name: "Estado del sistema" })).toBeInTheDocument()
         expect(screen.getByText("API")).toBeInTheDocument()
         expect(screen.getByText("Base de datos")).toBeInTheDocument()
         expect(screen.getAllByText("Conectado")).toHaveLength(2)
@@ -60,7 +60,7 @@ describe("HomePage", () => {
     it("muestra un mensaje de error controlado cuando la consulta falla", () => {
         mockHealthQuery({ isPending: false, isError: true })
 
-        render(<HomePage />)
+        render(<SystemStatusPage />)
 
         expect(screen.getByText("Sin conexión con el servidor")).toBeInTheDocument()
     })
