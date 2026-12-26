@@ -48,11 +48,12 @@ sobriedad, espacio generoso y contraste suave.
 
 - Pesos: `--font-weight-regular: 400`, `--font-weight-medium: 500`, `--font-weight-semibold: 600`.
 - Jerarquía: `h1` → `text-xl`, `h2` → `text-lg`, `h3` → `text-base`, todos con `font-semibold`; cuerpo con `text-base` + `font-regular`.
+- Escala en desktop: a partir de `md` (48rem) todo sube un paso (`xs`→`sm`, `sm`→`base`, `base`→`lg`, `lg`→`xl`, `xl`→`2xl`) mediante variantes `md:` o la regla base equivalente.
 - Todo monto, saldo o columna numérica debe usar `tabular-nums`.
 
 ## 5. Espaciado, layout y responsive
 - Base de espaciado: `--spacing: 0.25rem` (escala de Tailwind v4).
-- Contenedor de contenido: `--container-content: 48rem` (`max-w-content`), centrado con `mx-auto` y `px-4` de padding lateral.
+- Contenedor de contenido: `--container-content: 48rem` (`max-w-content`) con `px-4` de padding lateral. Se centra con `mx-auto` en páginas sin sidebar; el AppShell lo alinea junto a la sidebar en desktop.
 - Breakpoints: usar los valores por defecto de Tailwind v4 (`sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem, `2xl` 96rem) sin sobrescribirlos en esta fase.
 - Regla mobile-first: los estilos base aplican a pantallas pequeñas; las variantes (`sm:`, `md:`, …) solo amplían el layout.
 - No introducir medidas arbitrarias (`w-[...]`, `p-[...]`, `text-[...]`) si existe un token o utilidad equivalente.
@@ -120,7 +121,7 @@ sobriedad, espacio generoso y contraste suave.
 - [ ] Sin clases de paleta por defecto (`slate`, `gray`, `zinc`, `emerald`, `red`, `amber`) ni valores hexadecimales hardcodeados en `src/components/**` y `src/pages/**` (verificable con grep).
 - [ ] Sin utilidades `dark:` ni tokens fuera de los documentados en las secciones 3 a 5; sin selector de tema.
 - [ ] Escala tipográfica, pesos y jerarquía aplicados; sin tamaños arbitrarios (`text-[...]`).
-- [ ] Layout mobile-first con `max-w-content`, `mx-auto`, `px-4` y breakpoints por defecto sin override.
+- [ ] Layout mobile-first con `max-w-content`, `px-4` y breakpoints por defecto sin override (`mx-auto` solo en páginas sin sidebar).
 - [ ] `tabular-nums` aplicado a montos, saldos y columnas numéricas.
 - [ ] Estados hover, focus-visible y disabled usan los tokens definidos; todo elemento interactivo tiene foco visible.
 - [ ] `Badge` usa las superficies de estado con modificadores de opacidad (sin tokens `-soft`).

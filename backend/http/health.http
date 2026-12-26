@@ -1,0 +1,5 @@
+### Caso 200 OK — con monkflow-db activo
+GET http://localhost:3000/api/health
+
+### Caso 503 Service Unavailable — repetir este request con monkflow-db detenido
+GET http://localhost:3000/api/health

@@ -99,7 +99,7 @@ frontend/
 
         - Layout y tipografía: Contenedor principal centrado con ancho máximo acotado (max-w-3xl mx-auto px-4), tipografía sans-serif limpia con números tabulares (tabular-nums) para valores, medidas y fechas.
 
-        - Nota: identidad visual provisional ("burbuja") para el walking skeleton; no representa la identidad final del producto (ver product.md) y será reemplazada por los design tokens (`docs/enablers/design-tokens-spec.md`) en la Etapa 2.
+        - Nota: identidad visual provisional ("burbuja") para el walking skeleton; no representa la identidad final del producto (ver product.md). REEMPLAZADA: los design tokens de `docs/enablers/design-tokens-spec.md` (implementados en la Etapa 2) son la fuente de verdad visual y esta guía queda obsoleta.
 
 2. frontend/src/lib/axios.ts:
     - Crear y exportar la instancia centralizada apiClient = axios.create(...) con:
