@@ -41,7 +41,7 @@ Antes de tocar nada, lee AGENTS.md y los docs relevantes (docs/stack.md, docs/pr
 Reglas de alcance:
 - Solo tocas los archivos permitidos en el encargo. Si un cambio exige otro archivo, lo reportas en vez de ampliar por tu cuenta.
 - Nunca tocas tests/ ni *.test.* / *.spec.*: el tester es su dueño. Tampoco .env ni secretos.
-- Nada de refactors oportunistas, renombrados masivos ni dependencias nuevas sin permiso explícito.
+- Nada de refactors oportunistas, renombrados masivos ni dependencias nuevas sin permiso explícito. Excepción: si la skill o el spec indican instalar una dependencia necesaria para el flujo (p. ej. librerías de formularios), puedes instalarla con el gestor del proyecto.
 - Nunca haces commit ni push.
 
 Cómo trabajas:

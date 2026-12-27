@@ -20,12 +20,10 @@ _Instrucción: Define el alcance mínimo viable de la feature completa y divíde
 1.2 Requisitos Previos y Modelo de Datos Global
 
 -   **Enablers / Dependencias:** [Ej. `enabler-db`, `enabler-auth`, variables de entorno]
--   **Impacto en Datos / Contratos:** [Cambios en tablas, esquemas de validación o tipos compartidos. Si no aplica, indicar "Sin cambios"]
--   **Datos y migraciones:** [Tablas, campos, relaciones, seed y migraciones necesarios. Si no aplica, indicar "Sin cambios"]
--   **Contrato API:** [Endpoints, request/response, códigos HTTP esperados. Si no aplica, indicar "Sin cambios"]
+-   **Datos, migraciones y contratos API:** [Tablas, campos, relaciones, seed, migraciones, esquemas de validación y endpoints con request/response y códigos HTTP. Si no aplica, indicar "Sin cambios"]
 -   **Impacto hacia adelante:** [Features o contratos futuros que dependen o se benefician de este cambio. Si no aplica, indicar "Ninguno"]
 -   **Archivos y zonas afectadas:** [Rutas o módulos permitidos por backend/frontend; indicar zonas prohibidas si aplica]
--   **Comandos de verificación:** [Comandos de build, test, migración o seed relevantes para la feature]
+-   **Comandos de verificación específicos:** [Solo los propios de la feature, p. ej. migración o seed; el DoD general está en `AGENTS.md §5`]
 
 1.3 Criterios de Aceptación Globales
 
@@ -45,53 +43,21 @@ _Instrucción: Los slices de ejemplo son orientativos; adáptalos al tipo de fea
 
 Fase 2: Ejecución Iterativa por Slice
 
-_Instrucción: Completar UN slice de principio a fin (Implementación -> Tests -> Revisión -> Checkpoint Manual) antes de iniciar el siguiente. Los ítems que no apliquen al slice deben marcarse como "N/A" con motivo. Cada agente devuelve su informe estándar compacto (archivos tocados, comandos ejecutados, resumen de tests y dudas abiertas). Si surge una restricción técnica no prevista o un agente se bloquea, DETENERSE, anotar en la Sección 5 (Bitácora de Desvíos) y consultar._
+_Instrucción: Completar UN slice de principio a fin (Implementación -> Tests -> Revisión -> Checkpoint Manual) antes de iniciar el siguiente, siguiendo el protocolo de `AGENTS.md §6` y las skills aplicables. Los ítems que no apliquen deben marcarse como "N/A" con motivo. Si surge una restricción técnica no prevista o un agente se bloquea, DETENERSE, anotar en la Sección 4 (Bitácora de Desvíos) y consultar._
 
 Slice 1: [Nombre del Slice 1]
 
 -   **Zona y archivos del slice:**
     -   Permitidos: [Rutas o módulos que puede tocar este slice]
     -   Prohibidos: [Rutas o módulos fuera de alcance]
--   **Implementación (`@implementer`):**
-    -   [ ] Contrato / Esquema de validación (si aplica, ej. Zod) — _skill opcional: `<nombre-skill>`_
-    -   [ ] Lógica de negocio, acceso a datos y endpoint (si aplica) — _skill opcional: `<nombre-skill>`_
-    -   [ ] Conexión en Frontend y estados de carga/error (si aplica) — _skill opcional: `<nombre-skill>`_
--   **Tests (`@tester`):**
-    -   [ ] Escribe y ejecuta los tests del slice sin modificar código de producción.
-    -   [ ] **Evidencia de Tests:** Build limpio y tests del slice pasando.
--   **Revisión (`@reviewer`):**
-    -   [ ] Revisa con ojos frescos usando solo objetivo, lista de archivos y resultado de tests (sin el razonamiento del implementer); clasifica hallazgos como graves o menores.
-    -   [ ] **Check Calidad + OWASP:** Validación en frontera, autorización/permisos (si aplica; indicar "N/A" justificado cuando no exista auth en el alcance) y manejo explícito de errores en el `git diff` del slice.
-    -   [ ] **Veredicto:** aprobado | aprobado con menores | cambios requeridos. Solo los hallazgos graves vuelven al `@implementer` (máximo dos vueltas).
+-   **Implementación (`@implementer`):** Skills aplicables del set `.opencode/skills/`: [p. ej. `db-migration`, `monkflow-backend-endpoint`, `monkflow-frontend-feature`; indicar las que correspondan].
+-   **Tests (`@tester`):** Skills `backend-tests` / `frontend-tests` según la zona; build y tests del slice en verde.
+-   **Revisión (`@reviewer`):** Aplicar `owasp-review` y criterios de calidad del stack; registrar veredicto (`aprobado | aprobado con menores | cambios requeridos`) y hallazgos graves/menores.
 -   **Checkpoint Manual (`Desarrollador`, gestionado por `@orchestrator`):**
     -   [ ] Probado en entorno local.
     -   [ ] **Deltas post-prueba aplicados:** [Ninguno / Listar ajustes menores solicitados]
 
-----------
-
-Slice 2: [Nombre del Slice 2]
-
--   **Zona y archivos del slice:**
-    -   Permitidos: [Rutas o módulos que puede tocar este slice]
-    -   Prohibidos: [Rutas o módulos fuera de alcance]
--   **Implementación (`@implementer`):**
-    -   [ ] Contrato / Esquema de validación (si aplica) — _skill opcional: `<nombre-skill>`_
-    -   [ ] Lógica de negocio, acceso a datos y endpoint (si aplica) — _skill opcional: `<nombre-skill>`_
-    -   [ ] Conexión en Frontend y estados de carga/error (si aplica) — _skill opcional: `<nombre-skill>`_
--   **Tests (`@tester`):**
-    -   [ ] Escribe y ejecuta los tests del slice sin modificar código de producción.
-    -   [ ] **Evidencia de Tests:** Build limpio y tests del slice pasando.
--   **Revisión (`@reviewer`):**
-    -   [ ] Revisa con ojos frescos usando solo objetivo, lista de archivos y resultado de tests (sin el razonamiento del implementer); clasifica hallazgos como graves o menores.
-    -   [ ] **Check Calidad + OWASP:** Validación en frontera, autorización/permisos (si aplica; indicar "N/A" justificado cuando no exista auth en el alcance) y manejo explícito de errores en el `git diff` del slice.
-    -   [ ] **Veredicto:** aprobado | aprobado con menores | cambios requeridos. Solo los hallazgos graves vuelven al `@implementer` (máximo dos vueltas).
--   **Checkpoint Manual (`Desarrollador`, gestionado por `@orchestrator`):**
-    -   [ ] Probado en entorno local.
-    -   [ ] **Deltas post-prueba aplicados:** [Ninguno / Listar ajustes menores solicitados]
-
-----------
-
-_(Duplicar bloque de Slice según el mapa de la Sección 1.4)_
+_(Duplicar el bloque de Slice según el mapa de la Sección 1.4)_
 
 ----------
 
@@ -101,32 +67,15 @@ _Instrucción: Ejecutar solo cuando todos los slices estén marcados como comple
 
 -   [ ] **Prueba de Integración Manual (Desarrollador):** Recorrido E2E manual en entorno local, a criterio del desarrollador, revisando el flujo completo entre todos los slices en conjunto. No requiere framework de E2E automatizado.
 -   [ ] **Auditoría Final (`@reviewer`):** Sin código muerto, contratos sincronizados entre backend/frontend y sin regresiones de seguridad.
--   [ ] **Auditoría de Seguridad (Criterios OWASP):** Revisada la Sección 4 y marcados los ítems aplicables o "N/A justificado".
--   [ ] **Definition of Done (Desarrollador):**
-    -   [ ] `pnpm -C backend build` sin errores de TypeScript.
-    -   [ ] `pnpm -C backend test` en verde.
-    -   [ ] `pnpm -C frontend build` sin errores de TypeScript ni de Vite.
-    -   [ ] `pnpm -C frontend test` en verde.
-    -   [ ] `pnpm -C backend db:check` si el cambio toca base de datos.
+-   [ ] **Auditoría de Seguridad:** Ejecutar `owasp-review` sobre la feature y registrar veredicto y `N/A justificados`.
+-   [ ] **Definition of Done:** Cumplir el checklist de `AGENTS.md §5` y los comandos específicos de la Sección 1.2.
     -   [ ] `docs/roadmap.md` actualizado con el estado final de la feature.
-    -   [ ] Spec sincronizado y Bitácora de Desvíos (Sección 5) actualizada.
+    -   [ ] Spec sincronizado y Bitácora de Desvíos (Sección 4) actualizada.
 -   [ ] **Gestión de Git (Desarrollador):** El manejo de Git (commits, ramas, push) corresponde exclusivamente al desarrollador; los agentes no hacen commits ni push.
 
 ----------
 
-Sección 4: Auditoría de Seguridad (Criterios OWASP)
-
-_Marcar cada ítem como verificado o indicar `N/A` con justificación cuando no aplique al alcance de la feature. Si el alcance no incluye autenticación/autorización, dejarlo explícito como `N/A justificado: autenticación/autorización fuera de alcance`._
-
--   [ ] **A01 / A07 — Control de acceso (si aplica):** Verificar autenticación/autorización y permisos; si no aplica al alcance, indicar `N/A justificado: autenticación/autorización fuera de alcance`.
--   [ ] **A02 — Secretos y entorno:** Sin credenciales reales en código ni en Git; variables sensibles solo vía entorno.
--   [ ] **A03 — Consultas y persistencia:** SQL parametrizado, sin concatenación ni exposición de detalles de conexión.
--   [ ] **A04 / A05 — Validación y exposición:** Validación en frontera de toda entrada externa, límites de payload/CORS según aplique y respuestas sin información interna.
--   [ ] **A09 — Manejo de errores y logging:** Errores genéricos sin stack traces ni rutas internas; logs sin secretos.
-
-----------
-
-5. Bitácora de Desvíos (Registro Vivo)
+4. Bitácora de Desvíos (Registro Vivo)
 
 _Instrucción: Registrar en 1-2 líneas cualquier cambio respecto a la Fase 1 descubierto durante la implementación o las pruebas manuales para mantener la spec fiel al código. Al corregir el spec, marca el texto modificado con un asterisco (`*`) que enlace a la entrada correspondiente de esta bitácora (glosario de desvíos)._
 

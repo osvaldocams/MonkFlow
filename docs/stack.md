@@ -10,7 +10,9 @@
 ## 2. Backend (`/backend`)
 - **Runtime y lenguaje:** Node.js + Express + TypeScript con resolución `NodeNext` (extensiones `.js` obligatorias en imports relativos).
 - **ORM y BD:** Drizzle ORM + `pg` (`postgres` / `node-postgres`) con migraciones versionadas (`pnpm db:generate` + `pnpm db:migrate`).
-- **Validación en frontera:** Zod para `body`, `params` y `query` mediante middleware genérico `validate(...)` antes de ejecutar lógica o persistencia.
+- **Capas (MVC + servicios):** Los middlewares solo cubren concerns HTTP de frontera (validación, autenticación, autorización/usuario actual). Las reglas de negocio, transacciones y acceso a datos viven en `src/services/<recurso>.service.ts`; los controladores son adaptadores HTTP delgados y no acceden directamente a `db` ni a tablas.
+- **Validación en frontera:** Zod para `body`, `params` y `query` mediante middleware genérico `validate(...)` antes de ejecutar lógica o persistencia. El middleware reemplaza `req.body`, `req.params` o `req.query` con los datos parseados (defaults, coercion y transformaciones aplicadas) antes de llegar al controlador.
+- **Errores de dominio:** Los servicios devuelven `null` cuando un recurso no existe y lanzan `DomainError` para reglas de negocio (`422` por defecto). El controlador responde `404` ante `null`; `error-handler.ts` traduce `DomainError` a su código HTTP sin stack traces ni detalles internos.
 - **Configuración y entorno:** Lectura centralizada en `src/config/env.ts` (cargado con `dotenv/config` y validado con Zod al arrancar; resuelve `databaseUrl` desde `DATABASE_URL` o compuesta de `POSTGRES_*`; sin secretos ni URLs hardcodeadas).
 - **Testing automatizado:** `Vitest` + `Supertest` para pruebas de integración sobre los endpoints HTTP (`backend/tests/*.test.ts`), complementado con archivos declarativos `.http` en `backend/http/` para exploración manual con Kulala.
 
@@ -19,7 +21,7 @@
 - **Ruteo:** React Router (`react-router-dom`).
 - **Estilos:** Tailwind CSS v4.
 - **Iconos:** `lucide-react` (el logo es SVG propio).
-- **Comunicación y estado servidor:** Axios centralizado en `src/lib/axios.ts` (sin `fetch` directo ni URLs absolutas) + TanStack Query para caché, estados (`loading`, `empty`, `error`, `success`) e invalidación reactiva.
+- **Comunicación y estado servidor:** Axios centralizado en `src/lib/axios.ts` (sin `fetch` directo ni URLs absolutas) + TanStack Query para caché, estados (`loading`, `empty`, `error`, `success`) e invalidación reactiva. Los errores HTTP se normalizan con `ApiError` (mensaje seguro, `status` e `issues` de validación) sin exponer stack traces ni detalles internos.
 - **Formularios:** React Hook Form + Zod resolver.
 - **Testing:** `Vitest` + `React Testing Library` (`@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) sobre `jsdom` para componentes, hooks y flujos de UI; los tests viven junto al código (`*.test.tsx`) y consultan la UI por rol o texto accesible, no por clases CSS.
 - **Organización UI:** Atomic Design (`components/atoms/`, `components/molecules/`, `components/organisms/`, `components/templates/`) organizado por capas (`api/`, `hooks/`, `pages/`, `schemas/`); los módulos por feature (`src/features/<recurso>/`) se incorporan con las funcionalidades de negocio.

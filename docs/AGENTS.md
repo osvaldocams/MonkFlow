@@ -32,7 +32,9 @@ Si `AGENTS.md` y un spec difieren, gana el spec específico; si el spec está de
 - Backend ESM con `NodeNext`: imports relativos con extensión `.js`.
 
 **Backend**
-- Validación en frontera con Zod (middleware `validate(...)`) antes de lógica o persistencia.
+- Validación en frontera con Zod (middleware `validate(...)`) antes de lógica o persistencia; el middleware deja los datos parseados en `req.body`/`params`/`query`.
+- Arquitectura MVC con servicios: middlewares solo para frontera HTTP, reglas de negocio en `src/services/<recurso>.service.ts` y controladores delgados sin acceso directo a `db`.
+- Errores de dominio con `DomainError` (`src/errors/domain-error.ts`): los servicios devuelven `null` si no encuentran y lanzan `DomainError` para reglas de negocio (`422`); el controlador mapea `null` a `404` y delega el resto con `next(error)`.
 - Endpoints de negocio bajo `/api/<recurso>`.
 - Códigos HTTP explícitos: `201` crear, `200` listar/actualizar, `204` eliminar, `400` validación estructural, `404` no encontrado, `422` regla de negocio, `500` genérico sin stack trace, `503` dependencia caída.
 - Entorno centralizado en `src/config/env.ts`; sin secretos ni URLs hardcodeadas.

@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import { DomainError } from "../errors/domain-error.js";
 
 export function errorHandler(
     err: unknown,
@@ -19,6 +20,14 @@ export function errorHandler(
                 path: issue.path.join("."),
                 message: issue.message,
             })),
+        });
+        return;
+    }
+
+    if (err instanceof DomainError) {
+        res.status(err.statusCode).json({
+            status: "error",
+            message: err.message,
         });
         return;
     }
