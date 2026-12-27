@@ -1,7 +1,7 @@
 ---
 description: Escribe y ejecuta tests en tests/ para verificar los cambios del implementer. No toca código de producción: si un test revela un bug, lo reporta.
 mode: subagent
-model: opencode/subq-savant-1.4-free
+model: opencode/big-pickle
 color: "#f59e0b"
 steps: 80
 permission:

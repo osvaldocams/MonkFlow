@@ -1,7 +1,7 @@
 ---
 description: Ojos frescos del equipo. Revisa los cambios del implementer y del tester contra el objetivo y el spec, y clasifica cada hallazgo como grave o menor. Solo lectura.
 mode: subagent
-model: opencode/subq-savant-1.4-free
+model: opencode/muse-ember-1.1-free
 color: "#0ea5e9"
 steps: 60
 permission:

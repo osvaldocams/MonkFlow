@@ -1,7 +1,7 @@
 ---
 description: Manos del equipo. Aplica cambios de código en la zona asignada por el orchestrator y devuelve un informe. No escribe tests, no hace commits y no habla con la persona.
 mode: subagent
-model: opencode/subq-savant-1.4-free
+model: opencode/deepseek-v4.1-flash-free
 color: "#10b981"
 steps: 80
 permission:

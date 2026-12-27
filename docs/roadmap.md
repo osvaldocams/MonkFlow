@@ -43,7 +43,15 @@ Documento vivo de fases y features del proyecto. La unidad de trabajo es la **fe
 
 **Objetivo:** cubrir el alcance del MVP descrito en `docs/product.md` (cuentas, movimientos y etiquetas), feature by feature.
 
-> Pendiente de desglose. Cada feature se añadirá cuando se defina.
+### 1.1 userSeed
+
+- **Objetivo:** disponer de un usuario base persistido y consumido por el shell para evitar fricciones al integrar la futura autenticación.
+- **Alcance:** tabla `users` mínima (`id`, `name`, timestamps), seed idempotente, `GET /api/users/me` y consumo en `AppShell`. Sin auth, CRUD ni páginas nuevas.
+- **Criterio de aceptación:** `db:migrate` + `db:seed` dejan un único usuario base; `GET /api/users/me` responde `200` (y `404` sin seed); el `AppShell` muestra el nombre real con estados de carga/error; builds y tests en verde.
+- **Spec:** `docs/features/user-seed/spec.md`
+- **Estado:** `[~]`
+
+> Resto de features de la Fase 1 pendiente de desglose. Cada feature se añadirá cuando se defina.
 
 <!--
 Plantilla para nuevas features:
