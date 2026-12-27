@@ -11,8 +11,11 @@ Guía compartida por el equipo de agentes y colaboradores de **MonkFlow**, una a
 | `docs/stack.md` | Stack técnico y convenciones de código, datos y API |
 | `docs/enablers/*.md` | Specs de infraestructura (BD, backend, frontend, design tokens) |
 | `docs/features/<feature>/spec.md` | Specs de funcionalidad (cuando existan) |
+| `docs/features/_templates/feature-spec-template.md` | Plantilla base para specs de features |
 
-Si `AGENTS.md` y un spec difieren, gana el spec específico; si el spec está desactualizado, se corrige el documento en lugar de improvisar.
+Convención de features: la carpeta vive en `docs/features/<feature-name>/` (kebab-case) con `spec.md`; en `docs/roadmap.md` la feature se nombra en camelCase (p. ej. `<featureName>`) y su estado avanza `[ ]` → `[~]` → `[x]`.
+
+Si `AGENTS.md` y un spec difieren, gana el spec específico; si el spec está desactualizado, se corrige el documento en lugar de improvisar. Cuando una corrección se origine en un desvío durante la implementación, el texto modificado se marca con `*` y se registra en la Bitácora de Desvíos del spec para conservar qué cambió y por qué.
 
 ## 2. Estructura del repositorio
 
