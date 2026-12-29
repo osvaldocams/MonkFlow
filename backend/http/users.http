@@ -1,0 +1,5 @@
+### Caso 200 OK — con seed ejecutado
+GET http://localhost:3000/api/users/me
+
+### Caso 404 Not Found — sin seed (usuario base inexistente)
+GET http://localhost:3000/api/users/me
