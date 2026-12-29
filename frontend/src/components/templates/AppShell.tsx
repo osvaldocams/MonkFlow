@@ -1,14 +1,14 @@
 import { Copyright } from "lucide-react"
 import { useCallback, useRef, useState } from "react"
 import { Outlet } from "react-router-dom"
+import { useCurrentUserQuery } from "../../hooks/useCurrentUserQuery"
 import { UserFooter } from "../molecules/UserFooter"
 import { AppHeader } from "../organisms/AppHeader"
 import { AppNavigation } from "../organisms/AppNavigation"
 import { NavigationDrawer } from "../organisms/NavigationDrawer"
 
-const DEFAULT_USER_NAME = "Usuario demo"
-
 export function AppShell() {
+    const { data, isError, isPending } = useCurrentUserQuery()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -22,6 +22,11 @@ export function AppShell() {
     }, [])
 
     const year = new Date().getFullYear()
+    const userName = isPending
+        ? "Cargando usuario…"
+        : isError || !data
+          ? "Usuario no disponible"
+          : data.name
 
     return (
         <div className="flex min-h-screen flex-col bg-surface-base text-text-primary">
@@ -39,7 +44,7 @@ export function AppShell() {
             <div className="flex flex-1">
                 <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-border-subtle bg-surface-raised p-4 lg:flex">
                     <AppNavigation />
-                    <UserFooter userName={DEFAULT_USER_NAME} />
+                    <UserFooter userName={userName} />
                 </aside>
                 <main id="contenido" className="w-full max-w-content flex-1 px-4 py-8">
                     <Outlet />
@@ -54,7 +59,7 @@ export function AppShell() {
             <NavigationDrawer
                 isOpen={isMenuOpen}
                 onClose={closeMenu}
-                userName={DEFAULT_USER_NAME}
+                userName={userName}
             />
         </div>
     )
