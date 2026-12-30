@@ -19,6 +19,7 @@ export function validate<T>(schema: ZodType<T>, part: RequestPart = "body") {
             return;
         }
 
+        Object.assign(req, { [part]: result.data });
         next();
     };
 }

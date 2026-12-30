@@ -1,7 +1,7 @@
 ---
 description: Jefe del equipo. Planifica, reparte el trabajo entre implementer, tester y reviewer, y comprueba el resultado. No escribe código.
 mode: primary
-model: opencode/subq-savant-1.4-free
+model: opencode/deepseek-v4.1-flash-free
 color: "#7c3aed"
 steps: 60
 permission:
