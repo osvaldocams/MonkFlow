@@ -69,12 +69,12 @@ Fase 1: Alcance Global y División en Slices (`@orchestrator`)
 
 1.3 Criterios de Aceptación Globales
 
--   [ ] Existe la tabla `users` con `id`, `name`, `created_at` y `updated_at`, creada mediante migración versionada.
--   [ ] `pnpm -C backend db:seed` inserta el usuario base de forma idempotente y repetirlo no duplica filas ni sobrescribe cambios.
--   [ ] `GET /api/users/me` responde `200` con el usuario base y fechas ISO 8601 UTC; responde `404` si el seed no se ha ejecutado.
--   [ ] El `AppShell` muestra el nombre del usuario devuelto por la API en sidebar y drawer, con estados de carga y error en español, y sin el texto dummy `"Usuario demo"`.
--   [ ] No se introduce autenticación, CRUD de usuarios, páginas nuevas ni dependencias adicionales.
--   [ ] Builds y tests de backend y frontend en verde; auditoría `owasp-review` revisada.
+-   [x] Existe la tabla `users` con `id`, `name`, `created_at` y `updated_at`, creada mediante migración versionada.
+-   [x] `pnpm -C backend db:seed` inserta el usuario base de forma idempotente y repetirlo no duplica filas ni sobrescribe cambios.
+-   [x] `GET /api/users/me` responde `200` con el usuario base y fechas ISO 8601 UTC; responde `404` si el seed no se ha ejecutado.
+-   [x] El `AppShell` muestra el nombre del usuario devuelto por la API en sidebar y drawer, con estados de carga y error en español, y sin el texto dummy `"Usuario demo"`.
+-   [x] No se introduce autenticación, CRUD de usuarios, páginas nuevas ni dependencias adicionales.
+-   [x] Builds y tests de backend y frontend en verde; auditoría `owasp-review` revisada.
 
 1.4 Mapa de Vertical Slices (Orden de Ejecución)
 
@@ -94,9 +94,9 @@ Slice 1: Persistencia, seed y endpoint del usuario actual
 -   **Tests (`@tester`):** `backend-tests`; cubrir `200`, `404` sin seed y `500` genérico con dobles de `db`/servicio, sin red real. Verificar además la idempotencia del seed y los comandos de migración/seed.
 -   **Revisión (`@reviewer`):** Aplicar `owasp-review` y criterios de calidad del stack; registrar veredicto y hallazgos graves/menores. `A01` y `A07` deben quedar como `N/A justificado` (sin auth por diseño); revisar que no haya secretos, PII real ni SQL concatenado.
 -   **Checkpoint Manual (`Desarrollador`, gestionado por `@orchestrator`):**
-    -   [ ] Migración aplicada y seed ejecutado dos veces en local.
-    -   [ ] `GET /api/users/me` comprobado con `.http`/`curl`, incluyendo el caso sin seed si aplica.
-    -   [ ] **Deltas post-prueba aplicados:** [Ninguno / Listar ajustes menores solicitados]
+    -   [x] Migración aplicada y seed ejecutado dos veces en local.
+    -   [x] `GET /api/users/me` comprobado con `.http`/`curl`, incluyendo el caso sin seed si aplica.
+    -   [x] **Deltas post-prueba aplicados:** Validación runtime de la respuesta con `userResponseSchema.safeParse` en `users.controller.ts` (fallo → `500` genérico, sin mapear a `400` ni exponer detalles) y alineación de `name` a `min(1).max(120)` en `user.schema.ts`.
 
 Slice 2: Consumo del usuario actual en el AppShell
 
@@ -107,24 +107,27 @@ Slice 2: Consumo del usuario actual en el AppShell
 -   **Tests (`@tester`):** `frontend-tests`; cubrir render con nombre de usuario, estado de carga y error, y preservar los tests existentes del shell (adaptar el wrapper con `QueryClientProvider` o mock de API). Consultar por rol/texto accesible.
 -   **Revisión (`@reviewer`):** Aplicar `owasp-review` y calidad; verificar ausencia de `fetch` directo, `any`, mensajes técnicos y textos dummy.
 -   **Checkpoint Manual (`Desarrollador`, gestionado por `@orchestrator`):**
-    -   [ ] Con backend y base levantados, la sidebar y el drawer muestran `"Usuario base"`.
-    -   [ ] El estado de error se muestra de forma controlada si la API no responde.
-    -   [ ] **Deltas post-prueba aplicados:** [Ninguno / Listar ajustes menores solicitados]
+    -   [x] Con backend y base levantados, la sidebar y el drawer muestran `"Usuario base"`.
+    -   [x] El estado de error se muestra de forma controlada si la API no responde.
+    -   [x] **Deltas post-prueba aplicados:** Ninguno.
 
 ----------
 
 Fase 3: Integración y Cierre de Feature (`@reviewer` & `Desarrollador`)
 
--   [ ] **Prueba de Integración Manual (Desarrollador):** Recorrido E2E manual en entorno local: migración → seed → API → UI, comprobando sidebar, drawer y fallback de error.
--   [ ] **Auditoría Final (`@reviewer`):** Sin código muerto, contrato sincronizado entre backend/frontend y sin regresiones de seguridad.
--   [ ] **Auditoría de Seguridad:** Ejecutar `owasp-review` sobre la feature y registrar veredicto y `N/A justificados`.
--   [ ] **Definition of Done:** Cumplir el checklist de `AGENTS.md §5` y los comandos específicos de la Sección 1.2.
-    -   [ ] `docs/roadmap.md` actualizado con el estado final de la feature.
-    -   [ ] Spec sincronizado y Bitácora de Desvíos (Sección 4) actualizada.
--   [ ] **Gestión de Git (Desarrollador):** El manejo de Git (commits, ramas, push) corresponde exclusivamente al desarrollador; los agentes no hacen commits ni push.
+-   [x] **Prueba de Integración Manual (Desarrollador):** Recorrido E2E manual en entorno local: migración → seed → API → UI, comprobando sidebar, drawer y fallback de error.
+-   [x] **Auditoría Final (`@reviewer`):** Sin código muerto, contrato sincronizado entre backend/frontend y sin regresiones de seguridad.
+    -   Veredicto: aprobado con menores (sin hallazgos graves); único menor no bloqueante: export `NewUser` sin uso en `backend/src/db/schema.ts`.
+-   [x] **Auditoría de Seguridad:** Ejecutar `owasp-review` sobre la feature y registrar veredicto y `N/A justificados`.
+    -   Veredicto `owasp-review`: aprobado con menores; A01, A07 y A10 `N/A justificado` (sin auth por diseño; sin peticiones salientes controladas por el usuario); resto de categorías revisadas sin hallazgos.
+-   [x] **Definition of Done:** Cumplir el checklist de `AGENTS.md §5` y los comandos específicos de la Sección 1.2.
+    -   [x] `docs/roadmap.md` actualizado con el estado final de la feature.
+    -   [x] Spec sincronizado y Bitácora de Desvíos (Sección 4) actualizada.
+-   [x] **Gestión de Git (Desarrollador):** El manejo de Git (commits, ramas, push) corresponde exclusivamente al desarrollador; los agentes no hacen commits ni push.
 
 ----------
 
 4. Bitácora de Desvíos (Registro Vivo)
 
--   **[Sin desvíos]:** Feature en fase de definición; registrar aquí cualquier cambio respecto a la Fase 1 durante la implementación o las pruebas manuales.
+-   **[2026-12-29] Corrección post-revisión manual (mejora de robustez, sin desvío de contrato):** En `backend/src/controllers/users.controller.ts`, la respuesta de `GET /api/users/me` se valida en runtime con `userResponseSchema.safeParse` y se responde `200` con `parsed.data`; si falla se lanza un `Error` genérico que `errorHandler` traduce a `500` genérico (`{ "status": "error", "message": "Error interno del servidor" }`), sin pasar `parsed.error`/ZodError a `next()` para no mapearlo a `400` ni exponer detalles. Se alineó `name` a `min(1).max(120)` en `backend/src/schemas/user.schema.ts` (coherente con `varchar(120)` y el schema del frontend). Se añadió test de regresión en `backend/tests/users.test.ts` (filas inválidas → `500` genérico, no `400`). El contrato HTTP de la Sección 1.2 no cambia.
+-   **[2026-12-29] Auditoría final y cierre:** Veredicto final aprobado con menores (sin hallazgos graves); A01, A07 y A10 `N/A justificado` (sin auth por diseño; sin peticiones salientes controladas por el usuario); resto de categorías revisadas sin hallazgos. Único menor no bloqueante: export `NewUser` sin uso en `backend/src/db/schema.ts`. Evidencia verde: `pnpm -C backend test` 8 passed, `pnpm -C frontend test` 32 passed, `pnpm -C backend build` OK, `pnpm -C frontend build` OK, `pnpm -C frontend lint` OK, `pnpm -C backend db:check` OK. Checkpoints manuales de Slice 1 y Slice 2 y prueba de integración manual de Fase 3 confirmados por el Desarrollador.

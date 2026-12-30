@@ -83,4 +83,59 @@ describe("GET /api/users/me", () => {
         expect(JSON.stringify(response.body)).not.toContain("stack");
         expect(consoleErrorSpy).toHaveBeenCalled();
     });
+
+    it.each([
+        {
+            description: "nombre vacío (min(1))",
+            row: {
+                id: DEFAULT_USER_ID,
+                name: "",
+                createdAt: FIXED_CREATED_AT,
+                updatedAt: FIXED_UPDATED_AT,
+            },
+        },
+        {
+            description: "id no UUID",
+            row: {
+                id: "no-es-un-uuid",
+                name: "Usuario base",
+                createdAt: FIXED_CREATED_AT,
+                updatedAt: FIXED_UPDATED_AT,
+            },
+        },
+        {
+            description: "nombre de más de 120 caracteres (max(120))",
+            row: {
+                id: DEFAULT_USER_ID,
+                name: "a".repeat(121),
+                createdAt: FIXED_CREATED_AT,
+                updatedAt: FIXED_UPDATED_AT,
+            },
+        },
+    ])(
+        "responde 500 genérico (no 400) cuando la fila del usuario no cumple el contrato de respuesta: $description",
+        async ({ row }) => {
+            const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+            limitMock.mockResolvedValueOnce([row]);
+
+            const response = await request(server).get("/api/users/me");
+
+            expect(response.status).toBe(500);
+            expect(response.status).not.toBe(400);
+            expect(response.body).toEqual({
+                status: "error",
+                message: "Error interno del servidor",
+            });
+            expect(response.body).not.toHaveProperty("errors");
+            expect(response.body).not.toHaveProperty("issues");
+
+            const bodyText = JSON.stringify(response.body);
+            expect(bodyText).not.toContain("Respuesta de usuario inválida");
+            expect(bodyText).not.toContain("name");
+            expect(bodyText).not.toContain("uuid");
+            expect(bodyText).not.toContain("Zod");
+            expect(bodyText).not.toContain("stack");
+            expect(consoleErrorSpy).toHaveBeenCalled();
+        },
+    );
 });
