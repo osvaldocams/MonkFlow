@@ -51,6 +51,14 @@ Documento vivo de fases y features del proyecto. La unidad de trabajo es la **fe
 - **Spec:** `docs/features/user-seed/spec.md`
 - **Estado:** `[x]`
 
+### 1.2 accounts
+
+- **Objetivo:** gestionar el catálogo de cuentas financieras del usuario base (banco o efectivo) con saldo inicial, listado, detalle, renombrado y eliminación, dejando la base para que Movements actualice balances y relacione movimientos.
+- **Alcance:** tabla `accounts` ligada al usuario base (`kind` bank/cash, `balance` decimal con dos decimales y saldos negativos admitidos), migración, CRUD `/api/accounts` (POST, GET all, GET by id, PATCH solo de nombre y DELETE sin regla de movimientos aún), subsección "Cuentas" en `/configuracion` con formulario, lista, detalle, edición y confirmación de borrado, y tests. Sin Movements, paginación, auth ni moneda específica (formato genérico `$1,234.56`).
+- **Criterio de aceptación:** migración aplicada; los 5 endpoints responden según contrato (incluida normalización de balance, rechazo de campos extra en PATCH y array plano en el listado); la UI de Configuración permite crear, listar, ver detalle, renombrar y eliminar cuentas con estados de carga/error/vacío/éxito; builds, tests y `db:check` en verde.
+- **Spec:** `docs/features/accounts/spec.md`
+- **Estado:** `[~]`
+
 > Resto de features de la Fase 1 pendiente de desglose. Cada feature se añadirá cuando se defina.
 
 <!--
